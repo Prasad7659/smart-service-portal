@@ -4,6 +4,9 @@
 A complete **enterprise-grade full-stack application** built with **React, Spring Boot, MySQL, n8n**, and an integrated **AI chatbot**.  
 This project demonstrates modern development best practices, end-to-end architecture, secure authentication, automation workflows, and AI-powered features.
 
+🔄 Status: Work in Progress 🚧(WIP) — modules are being actively developed.
+🚀 Currently building & iterating. Stay tuned!
+
 ---
 
 ## 🌟 Features
