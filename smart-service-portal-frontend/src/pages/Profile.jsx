@@ -1,0 +1,9 @@
+function Profile() {
+    return (
+        <div>
+            <h1>User Profile</h1>
+            <p>This is the profile page for authenticated users.</p>
+        </div>
+    )
+}
+export default Profile

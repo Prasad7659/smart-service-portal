@@ -42,7 +42,7 @@ body, #root {
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(35, 31, 31, 0.87);
+  /* color: rgba(35, 31, 31, 0.87); */
   background-color: #e5dede;
 
   font-synthesis: none;
@@ -89,3 +89,19 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* Hide scrollbar for Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE/Edge (legacy) */
+body {
+  -ms-overflow-style: none;
+}
+
