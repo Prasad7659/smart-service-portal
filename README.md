@@ -1,200 +1,274 @@
-# 🚀 Smart Service Portal  
-### **AI-Powered Full-Stack Task & Workflow Management System**
+<h1 align="center">🚀 Smart Service Portal</h1>
+<h3 align="center">
+Role-Aware Task Management + Secure RAG Agent + IAM + API Gateway
+</h3>
 
-A complete **enterprise-grade full-stack application** built with **React, Spring Boot, MySQL, n8n**, and an integrated **AI chatbot**.  
-This project demonstrates modern development best practices, end-to-end architecture, secure authentication, automation workflows, and AI-powered features.
+<p align="center">
+Enterprise-inspired microservices architecture with AI, IAM and Security.
+</p>
 
-🔄 Status: Work in Progress 🚧(WIP) — modules are being actively developed.
-🚀 Currently building & iterating. Stay tuned!
+<hr/>
 
----
+<h2>🏗️ Architecture Overview</h2>
 
-## 🌟 Features
+<pre>
+React Frontend
+      │
+      ▼
+   API Gateway
+      │
+ ┌───────────────┬───────────────┬───────────────┐
+ │ Task Service  │ IAM Service   │ RAG Service   │
+ │ Audit Service │ File Service  │ Notification  │
+ └───────────────┴───────────────┴───────────────┘
+      │
+      ▼
+     MySQL + File Storage
+</pre>
 
-### ✅ **Core Features**
-- 🔐 **JWT Authentication** (Login, Register, Role-based access)
-- 📋 **Task Management** (CRUD operations)
-- 🤖 **AI Chatbot Integration** (OpenAI / Local LLM)
-- 🔄 **n8n Workflow Automation**
-- 🔒 **Secure Backend Architecture**
-- 📊 **Dashboard with Tasks + Chatbot**
-- 📬 **Automated Email & Notification Workflows**
-- 🌐 **Clean REST API Architecture**
+<hr/>
 
----
+<h2>📌 Core Features</h2>
 
-## 🏛️ System Architecture
-```
-┌─────────────────────┐      ┌─────────────────────┐
-│     React Frontend   │ ⇆→→  │  Spring Boot APIs   │
-└─────────────────────┘      └─────────────────────┘
-            ↑                          ↓
-            │                          ↓
-            │                 ┌─────────────────────┐
-            │                 │      MySQL DB       │
-            │                 └─────────────────────┘
-            │                          ↓
-            │                      Webhooks
-            │                          ↓
-            │                 ┌─────────────────────┐
-            │                 │        n8n          │
-            │                 └─────────────────────┘
-            │                          ↓
-            │                 ┌─────────────────────┐
-            └────────────────→│   AI Chatbot (LLM)  │
-                              └─────────────────────┘
-```
+<h3>1️⃣ Task Management (Assignment Group Enabled)</h3>
 
----
+<ul>
+<li>Create / Update / Delete / Read Tasks</li>
+<li>Assignment Group based visibility</li>
+<li>Comments & Attachments support</li>
+<li>Task history tracking per user or group</li>
+<li>Audit logs stored in database</li>
+</ul>
 
-## 🧩 Tech Stack
+<h4>🔍 Audit Trail Structure</h4>
 
-### **Frontend**
-- React  
-- React Router  
-- Axios  
-- Context API  
-- TailwindCSS / MUI  
+<ul>
+<li><b>Who</b> performed the action</li>
+<li><b>When</b> it was performed</li>
+<li><b>From which role</b></li>
+<li><b>On which resource</b></li>
+<li><b>Old value → New value</b></li>
+</ul>
 
-### **Backend**
-- Spring Boot  
-- Spring Security  
-- JWT Auth  
-- Hibernate JPA  
+<p>
+This structure supports compliance reporting and secure AI reasoning.
+</p>
 
-### **Database**
-- MySQL  
+<hr/>
 
-### **AI**
-- OpenAI API / Local LLM  
+<h3>2️⃣ Role-Based IAM System</h3>
 
-### **Automation**
-- n8n workflows  
+<table border="1" cellpadding="8">
+<tr>
+<th>Role</th>
+<th>Capabilities</th>
+</tr>
+<tr>
+<td>User</td>
+<td>Create tasks, assign to self or group</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Create assignment groups, manage team tasks</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>Manage users, roles, tasks, audit logs</td>
+</tr>
+</table>
 
----
+<br/>
 
-## 📁 Project Structure (Frontend)
+<ul>
+<li>RBAC (Role-Based Access Control)</li>
+<li>JWT claim propagation</li>
+<li>Tenant-level isolation</li>
+<li>Permission validation at API level</li>
+</ul>
 
-```
-frontend/
-├── public/
-├── src/
-│   ├── api/
-│   ├── components/
-│   ├── context/
-│   ├── pages/
-│   ├── utils/
-│   ├── App.jsx
-│   └── index.js
-```
+<hr/>
 
----
+<h3>3️⃣ Secure RAG Agent</h3>
 
-## 📁 Project Structure (Backend – Spring Boot)
+<ul>
+<li>Embeds data from DB tables</li>
+<li>Embeds task attachments</li>
+<li>Role-based document filtering</li>
+<li>Tenant isolation</li>
+<li>Redaction of sensitive fields before embedding</li>
+</ul>
 
-```
-backend/
-├── controller/
-├── service/
-├── repository/
-├── model/
-├── dto/
-├── config/
-└── util/
-```
+<p><b>Example:</b> Admin audit logs are never embedded for normal users.</p>
 
----
+<hr/>
 
-## 🗂️ Database Design
+<h3>4️⃣ Smart AI Chatbot</h3>
 
-### **Users Table**
-- id (PK)  
-- username  
-- email  
-- password  
-- role  
-- created_at  
+<ul>
+<li>Uses RAG service</li>
+<li>Answers based on role permissions</li>
+<li>Explains audit history</li>
+<li>Generates compliance narratives</li>
+<li>Retrieves from DB + attachments + logs</li>
+</ul>
 
-### **Tasks Table**
-- id (PK)  
-- title  
-- description  
-- status  
-- created_by (FK)  
-- created_at  
+<hr/>
 
----
+<h3>5️⃣ Enterprise Security</h3>
 
-## 🛠️ Installation
+<h4>🔐 Authentication</h4>
+<ul>
+<li>JWT-based authentication</li>
+<li>Refresh tokens</li>
+<li>Token expiry & revocation</li>
+</ul>
 
-### 1️⃣ Clone the Repo
-```bash
-git clone https://github.com/your-username/smart-service-portal.git
-cd smart-service-portal
-```
+<h4>🔒 Password Security</h4>
+<ul>
+<li>BCrypt hashing</li>
+<li>Secure login validation</li>
+</ul>
 
----
+<hr/>
 
-## 🖥️ Frontend Setup
-```bash
-cd frontend
-npm install
-npm start
-```
+<h3>6️⃣ API Gateway</h3>
 
----
+<ul>
+<li>Central authentication validation</li>
+<li>Role propagation via JWT claims</li>
+<li>Rate limiting</li>
+<li>Request logging</li>
+<li>Service routing</li>
+</ul>
 
-## 🔧 Backend Setup
-```bash
-cd backend
-mvn clean install
-mvn spring-boot:run
-```
+<hr/>
 
----
+<h3>7️⃣ Automation (n8n)</h3>
 
-## 🗄️ MySQL Setup
-```sql
-CREATE DATABASE smart_portal_db;
-```
+<ul>
+<li>Email notifications on task create/update/delete</li>
+<li>Triggers on comment updates and attachments</li>
+<li>Weekly scheduled job to scan audit logs</li>
+<li>Auto-create investigation task if suspicious activity detected</li>
+</ul>
 
----
+<hr/>
 
-## 🤖 n8n Setup
-```bash
-npm install -g n8n
-n8n start
-```
+<h3>8️⃣ Reporting (Future Enhancement)</h3>
 
----
+<ul>
+<li>Advanced filters</li>
+<li>Compliance reports</li>
+<li>Usage dashboards</li>
+</ul>
 
-## 📡 API Overview
+<hr/>
 
-| Method | Endpoint                | Description      |
-|--------|-------------------------|------------------|
-| POST   | `/api/auth/login`       | Login            |
-| POST   | `/api/auth/register`    | Register         |
-| GET    | `/api/tasks`            | Get tasks        |
-| POST   | `/api/tasks`            | Create task      |
-| POST   | `/api/chatbot/query`    | Ask AI bot       |
-| POST   | `/api/workflow/trigger` | Trigger workflow |
+<h2>🛠️ Tech Stack</h2>
 
----
+<h3>Frontend</h3>
+<ul>
+<li>React</li>
+<li>Axios</li>
+<li>Role-aware UI rendering</li>
+</ul>
 
-## 🚀 Future Enhancements
-- WebSockets  
-- Admin Dashboard  
-- File uploads  
-- Redis caching  
-- Docker deployment  
+<h3>Backend</h3>
+<ul>
+<li>Spring Boot</li>
+<li>Microservices Architecture</li>
+<li>REST APIs</li>
+<li>Spring Security</li>
+<li>JWT</li>
+</ul>
 
----
+<h3>Database</h3>
+<ul>
+<li>MySQL</li>
+</ul>
 
-## 🤝 Contributing
-Pull requests are welcome!
+<h3>File Storage</h3>
 
----
+<b>Phase 1 (Development)</b>
+<ul>
+<li>Local filesystem</li>
+<li>Metadata stored in DB</li>
+</ul>
 
-## ⭐ Support  
-If you like this project, please give it a ⭐ on GitHub!
+<b>Phase 2 (Enterprise)</b>
+<ul>
+<li>S3-compatible object storage (MinIO)</li>
+</ul>
 
+<hr/>
+
+<h2>📦 Microservices Breakdown</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+<th>Service</th>
+<th>Responsibility</th>
+</tr>
+<tr>
+<td>IAM Service</td>
+<td>User management, authentication, roles</td>
+</tr>
+<tr>
+<td>Task Service</td>
+<td>Task CRUD & Assignment groups</td>
+</tr>
+<tr>
+<td>Audit Service</td>
+<td>Structured logging</td>
+</tr>
+<tr>
+<td>RAG Service</td>
+<td>Embeddings & secure retrieval</td>
+</tr>
+<tr>
+<td>File Service</td>
+<td>Attachment handling</td>
+</tr>
+<tr>
+<td>Notification Service</td>
+<td>Email & automation triggers</td>
+</tr>
+<tr>
+<td>API Gateway</td>
+<td>Routing & centralized security</td>
+</tr>
+</table>
+
+<hr/>
+
+<h2>🎯 Why This Project Matters</h2>
+
+<ul>
+<li>Enterprise-grade architecture</li>
+<li>IAM + Backend + AI integration</li>
+<li>Security-first design</li>
+<li>Microservices communication</li>
+<li>Compliance-ready audit structure</li>
+</ul>
+
+<hr/>
+
+<h2>🚀 Future Enhancements</h2>
+
+<ul>
+<li>Reports and Analytic search</li>
+<li>Kafka event streaming</li>
+<li>ElasticSearch log indexing</li>
+<li>Docker & Kubernetes deployment</li>
+<li>OAuth2 / OpenID Connect integration</li>
+<li>External IdP (Azure AD / Keycloak)</li>
+</ul>
+
+<hr/>
+
+<h2 align="center">👨‍💻 Author</h2>
+
+<p align="center">
+<b>Prasad Pulavarthi</b><br/>
+Backend Developer | IAM Engineer | Security-Focused System Designer
+</p>
